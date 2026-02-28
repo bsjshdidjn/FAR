@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>هدية وردة</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #fbc7d4 75%, #ffeaa7 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+    
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 30px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15), 0 0 100px rgba(255, 77, 121, 0.3);
+      padding: 40px;
+      max-width: 900px;
+      width: 100%;
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transform: rotate(45deg);
+      transition: all 0.6s;
+      opacity: 0;
+    }
+    
+    .card:hover::before {
+      animation: shimmer 0.6s ease;
+    }
+    
+    @keyframes shimmer {
+      0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateX(100%) translateY(100%) rotate(45deg); opacity: 0; }
+    }
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 35px 70px rgba(0, 0, 0, 0.2), 0 0 120px rgba(255, 77, 121, 0.4);
+    }
+    h1 {
+      margin-top: 0;
+      color: #d63384;
+      font-size: 2.2rem;
+      line-height: 1.4;
+      font-weight: 700;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      background: linear-gradient(135deg, #d63384, #ff6b9d, #feca57);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 15px;
+    }
+    .message {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 240, 245, 0.9));
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 25px;
+      margin: 30px 0;
+      border: 2px solid rgba(255, 107, 157, 0.3);
+      text-align: right;
+      display: none;
+      box-shadow: 0 15px 35px rgba(255, 107, 157, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .message::before {
+      content: '💝';
+      position: absolute;
+      top: 10px;
+      left: 15px;
+      font-size: 24px;
+      opacity: 0.5;
+    }
+    
+    .message::after {
+      content: '🌸';
+      position: absolute;
+      bottom: 10px;
+      right: 15px;
+      font-size: 24px;
+      opacity: 0.5;
+    }
+    .message p {
+      margin: 0;
+      color: #6c5b7b;
+      line-height: 1.8;
+      font-size: 1.1rem;
+      font-weight: 500;
+      position: relative;
+      z-index: 1;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      cursor: pointer;
+      transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      filter: drop-shadow(0 10px 30px rgba(255, 77, 121, 0.3));
+    }
+    svg:hover {
+      transform: scale(1.08) rotate(2deg);
+      filter: drop-shadow(0 15px 40px rgba(255, 77, 121, 0.5));
+    }
+    .actions {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button {
+      background: linear-gradient(135deg, #ff6b9d, #d63384);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 15px 30px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 8px 25px rgba(255, 107, 157, 0.3);
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s;
+    }
+    
+    button:hover::before {
+      left: 100%;
+    }
+    
+    button:hover {
+      background: linear-gradient(135deg, #ff5a8c, #c7296f);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 12px 35px rgba(255, 107, 157, 0.4);
+    }
+    
+    button:active {
+      transform: translateY(-1px) scale(1.02);
+    }
+    button.secondary {
+      background: linear-gradient(135deg, #8e9eab, #6c757d);
+      box-shadow: 0 8px 25px rgba(108, 117, 125, 0.3);
+    }
+    button.secondary:hover {
+      background: linear-gradient(135deg, #7d8a95, #5a6268);
+      box-shadow: 0 12px 35px rgba(108, 117, 125, 0.4);
+    }
+    
+    /* تأثيرات للوردة */
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-15px) rotate(1deg); }
+      50% { transform: translateY(-8px) rotate(-1deg); }
+      75% { transform: translateY(-15px) rotate(1deg); }
+    }
+    
+    .flower-container {
+      animation: float 8s ease-in-out infinite;
+      margin: 30px 0;
+    }
+    
+    /* تأثيرات النص */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px) scale(0.9); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    
+    @keyframes slideInFromRight {
+      from { opacity: 0; transform: translateX(50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    @keyframes slideInFromLeft {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    .fade-in {
+      animation: fadeIn 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    
+    .slide-in-right {
+      animation: slideInFromRight 1s ease-out forwards;
+    }
+    
+    .slide-in-left {
+      animation: slideInFromLeft 1s ease-out forwards;
+    }
+    
+    /* تأثيرات الجزيئات */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    .particle {
+      position: absolute;
+      background: radial-gradient(circle, rgba(255, 182, 193, 0.8), transparent);
+      border-radius: 50%;
+      animation: floatUp 15s infinite linear;
+    }
+    
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    
+    /* تصميم متجاوب */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.6rem;
+      }
+      .card {
+        padding: 25px;
+        margin: 10px;
+      }
+      .actions {
+        flex-direction: column;
+      }
+      button {
+        width: 100%;
+        margin: 5px 0;
+      }
+      .message {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+    <div class="card">
+        <h1 class="fade-in">🌸الجميع يشتري الورد انا ابرمجها لك🌸</h1>
+        <h1 class="fade-in slide-in-right">🌸الورد تذبل ولكن الكود يبقى للابد🌸</h1>
+        <h1 class="fade-in slide-in-left">🌸لكِ الأجمل والأروع🌸</h1>
+        <div class="flower-container">
+            <!-- 🌸 تصميم الوردة بلمسات فنية إبداعية -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" id="flower">
+                <defs>
+                    <!-- تدرجات لونية محسّنة -->
+                    <linearGradient id="petalGrad" x1="0" x2="1" y1="0" y2="1">
+                        <stop offset="0%" stop-color="#ffb3d9" />
+                        <stop offset="50%" stop-color="#ff6bb3" />
+                        <stop offset="100%" stop-color="#e91e63" />
+                    </linearGradient>
+                    <radialGradient id="centerGrad">
+                        <stop offset="0%" stop-color="#fff8e1" />
+                        <stop offset="30%" stop-color="#ffd700" />
+                        <stop offset="70%" stop-color="#ffb347" />
+                        <stop offset="100%" stop-color="#ff6b00" />
+                    </radialGradient>
+                    <linearGradient id="leafGrad" x1="0" x2="1">
+                        <stop offset="0%" stop-color="#a8e6cf" />
+                        <stop offset="50%" stop-color="#7fcdbb" />
+                        <stop offset="100%" stop-color="#2fb65d" />
+                    </linearGradient>
+                    <linearGradient id="stemGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#4a9d5f" />
+                        <stop offset="100%" stop-color="#2a7f43" />
+                    </linearGradient>
+
+                    <!-- تأثيرات الظل والإضاءة الفنية -->
+                    <filter id="artisticShadow" x="-30%" y="-30%" width="160%" height="160%">
+                        <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+                        <feOffset dx="2" dy="6" result="offsetblur"/>
+                        <feFlood flood-color="#e91e63" flood-opacity="0.3"/>
+                        <feComposite in2="offsetblur" operator="in"/>
+                        <feMerge>
+                            <feMergeNode/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                    
+                    <filter id="softGlow">
+                        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                        <feMerge>
+                            <feMergeNode in="coloredBlur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+
+                <!-- الساق بتصميم فني -->
+                <path d="M410 500 Q408 580, 410 660 T410 740" stroke="url(#stemGrad)" stroke-width="16" fill="none" stroke-linecap="round" filter="url(#softGlow)" />
+
+                <!-- الأوراق بتفاصيل فنية -->
+                <g filter="url(#artisticShadow)">
+                    <!-- ورقة يسار مع عروق -->
+                    <path d="M390 620 Q330 600, 300 560 Q340 570, 370 590 Q385 605, 390 620 Q380 605, 390 620" fill="url(#leafGrad)" />
+                    <line x1="360" y1="590" x2="330" y2="565" stroke="#2a7f43" stroke-width="1.5" opacity="0.6"/>
+                    <line x1="375" y1="605" x2="355" y2="585" stroke="#2a7f43" stroke-width="1" opacity="0.5"/>
+                    
+                    <!-- ورقة يمين مع عروق -->
+                    <path d="M430 680 Q490 660, 530 620 Q490 630, 460 650 Q445 665, 430 680 Q440 665, 430 680" fill="url(#leafGrad)" />
+                    <line x1="460" y1="650" x2="490" y2="625" stroke="#2a7f43" stroke-width="1.5" opacity="0.6"/>
+                    <line x1="445" y1="665" x2="465" y2="645" stroke="#2a7f43" stroke-width="1" opacity="0.5"/>
+                </g>
+
+                <!-- البتلات بلمسات فنية -->
+                <g transform="translate(410,300)" filter="url(#artisticShadow)">
+                    <!-- الطبقة الخارجية -->
+                    <g id="outerPetal">
+                        <ellipse rx="75" ry="145" transform="rotate(-20)" fill="url(#petalGrad)" opacity="0.9" />
+                    </g>
+                    <use href="#outerPetal" transform="rotate(0)" />
+                    <use href="#outerPetal" transform="rotate(45)" />
+                    <use href="#outerPetal" transform="rotate(90)" />
+                    <use href="#outerPetal" transform="rotate(135)" />
+                    <use href="#outerPetal" transform="rotate(180)" />
+                    <use href="#outerPetal" transform="rotate(225)" />
+                    <use href="#outerPetal" transform="rotate(270)" />
+                    <use href="#outerPetal" transform="rotate(315)" />
+
+                    <!-- الطبقة الداخلية للعمق -->
+                    <g id="innerPetal">
+                        <ellipse rx="50" ry="100" transform="rotate(0)" fill="#ff9acb" opacity="0.4" />
+                    </g>
+                    <use href="#innerPetal" transform="rotate(60)" />
+                    <use href="#innerPetal" transform="rotate(120)" />
+                    <use href="#innerPetal" transform="rotate(180)" />
+                    <use href="#innerPetal" transform="rotate(240)" />
+                    <use href="#innerPetal" transform="rotate(300)" />
+
+                    <!-- مركز الوردة الفني -->
+                    <circle cx="0" cy="0" r="45" fill="url(#centerGrad)" filter="url(#softGlow)" />
+                    <circle cx="0" cy="0" r="30" fill="#ffd700" opacity="0.9" />
+                    <circle cx="0" cy="0" r="18" fill="#fff8e1" opacity="0.95" />
+                    
+                    <!-- نقاط فنية في المركز -->
+                    <circle cx="-8" cy="-5" r="2.5" fill="#ff6b00" opacity="0.7" />
+                    <circle cx="8" cy="-3" r="2.5" fill="#ff6b00" opacity="0.7" />
+                    <circle cx="0" cy="8" r="2.5" fill="#ff6b00" opacity="0.7" />
+                    <circle cx="-5" cy="6" r="1.5" fill="#ff9b00" opacity="0.6" />
+                    <circle cx="7" cy="4" r="1.5" fill="#ff9b00" opacity="0.6" />
+                    
+                    <!-- لمسة إضاءة مركزية -->
+                    <circle cx="-3" cy="-3" r="3" fill="#ffffff" opacity="0.4" />
+                </g>
+
+                <!-- قطرات الندى الفنية -->
+                <g transform="translate(410,300)" opacity="0.7">
+                    <ellipse cx="-80" cy="-120" rx="3" ry="4" fill="#ffffff" opacity="0.8" filter="url(#softGlow)" />
+                    <ellipse cx="90" cy="-110" rx="2.5" ry="3.5" fill="#ffffff" opacity="0.7" filter="url(#softGlow)" />
+                    <ellipse cx="-60" cy="-150" rx="2" ry="3" fill="#ffffff" opacity="0.6" filter="url(#softGlow)" />
+                    <ellipse cx="70" cy="-140" rx="2" ry="3" fill="#ffffff" opacity="0.6" filter="url(#softGlow)" />
+                </g>
+            </svg>
+        </div>
+
+        <div class="message" id="message">
+            <p>
+                🌹 كل يوم معكِ هو هدية ثمينة، وكل لحظة بقربكِ هي جنة 🌹
+                💫 أنتِ الشمس التي تشرق في عالمي، والوردة التي تتفتح في قلبي 💫
+                🌺 كلماتي تعجز عن وصف جمالكِ، وقلبي ينبض بحبكِ 🌺
+                ✨ أتمنى لكِ كل السعادة والبهجة، لأنكِ تستحقين الأفضل دائماً ✨
+                💝 مع كل زهرة، أرسل لكِ قبلة حب ووفاء 💝
+                🌟 أنتِ الأجمل، والأروع، والأقرب إلى قلبي 🌟
+            </p>
+        </div>
+
+
+        <div class="actions">
+            <button id="showMessage">إظهار الرسالة</button>
+            <button id="animateFlower" class="secondary">تحريك الوردة</button>
+            <button id="resetAll" class="secondary">إعادة التعيين</button>
+        </div>
+        
+        <!-- تأثيرات الجزيئات -->
+        <div class="particles" id="particles"></div>
+    </div>
+
+  <script>
+    // عناصر DOM
+    const showMessageBtn = document.getElementById('showMessage');
+    const animateFlowerBtn = document.getElementById('animateFlower');
+    const resetAllBtn = document.getElementById('resetAll');
+    const messageDiv = document.getElementById('message');
+    const flower = document.getElementById('flower');
+    const flowerContainer = document.querySelector('.flower-container');
+    const particlesContainer = document.getElementById('particles');
+    
+    // إنشاء الجزيئات
+    function createParticles() {
+      for (let i = 0; i < 20; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.width = (Math.random() * 10 + 5) + 'px';
+        particle.style.height = particle.style.width;
+        particle.style.animationDelay = Math.random() * 15 + 's';
+        particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+        particlesContainer.appendChild(particle);
+      }
+    }
+    
+    // إظهار الرسالة مع تأثيرات
+    showMessageBtn.addEventListener('click', function() {
+      // استعادة الرسالة الأصلية
+      const originalMessage = `
+        🌹 كل يوم معكِ هو هدية ثمينة، وكل لحظة بقربكِ هي جنة 🌹
+        💫 أنتِ الشمس التي تشرق في عالمي، والوردة التي تتفتح في قلبي 💫
+        🌺 كلماتي تعجز عن وصف جمالكِ، وقلبي ينبض بحبكِ 🌺
+        ✨ أتمنى لكِ كل السعادة والبهجة، لأنكِ تستحقين الأفضل دائماً ✨
+        💝 مع كل زهرة، أرسل لكِ قبلة حب ووفاء 💝
+        🌟 أنتِ الأجمل، والأروع، والأقرب إلى قلبي 🌟
+      `;
+      
+      messageDiv.innerHTML = `<p>${originalMessage}</p>`;
+      messageDiv.style.display = 'block';
+      messageDiv.classList.remove('fade-in');
+      void messageDiv.offsetWidth; // إعادة تشغيل الأنيميشن
+      messageDiv.classList.add('fade-in');
+      
+      // إضافة تأثيرات الحب
+      createHeartExplosion();
+    });
+    
+    // تحريك الوردة المحسّن
+    animateFlowerBtn.addEventListener('click', function() {
+      flowerContainer.style.animation = 'none';
+      
+      // تأثير الدوران المتعدد
+      flower.style.transform = 'scale(1.2) rotate(360deg)';
+      flower.style.transition = 'all 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+      
+      setTimeout(() => {
+        flower.style.transform = 'scale(1) rotate(0deg)';
+        setTimeout(() => {
+          flowerContainer.style.animation = 'float 8s ease-in-out infinite';
+        }, 1500);
+      }, 1500);
+      
+      // تأثير الألوان
+      animateFlowerColors();
+    });
+    
+    // إعادة التعيين
+    resetAllBtn.addEventListener('click', function() {
+      messageDiv.style.display = 'none';
+      flower.style.transform = 'scale(1) rotate(0deg)';
+      flower.style.transition = 'all 0.6s ease';
+      flowerContainer.style.animation = 'float 8s ease-in-out infinite';
+      
+      // إعادة تعيين الألوان
+      resetFlowerColors();
+    });
+    
+    // تفاعل النقر على الوردة
+    flower.addEventListener('click', function() {
+      // تأثير النقر المتقدم
+      flower.style.transform = 'scale(0.9) rotate(-5deg)';
+      setTimeout(() => {
+        flower.style.transform = 'scale(1.1) rotate(5deg)';
+        setTimeout(() => {
+          flower.style.transform = 'scale(1) rotate(0deg)';
+        }, 150);
+      }, 150);
+      
+      // رسائل عشوائية محسّنة
+      const messages = [
+        "🌹 أنتِ أجمل وردة في بستان الحياة 🌹",
+        "💫 قلبي ينبض بحبكِ في كل لحظة 💫",
+        "🌺 معكِ كل شيء يصبح أجمل 🌺",
+        "✨ أنتِ نور عيني ودرب قلبي ✨",
+        "💝 حبكِ هو أغلى ما أملك 💝",
+        "🌟 لكِ مني كل الحب والاحترام 🌟"
+      ];
+      
+      const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+      
+      // عرض الرسالة مؤقتاً مع تأثيرات
+      // إخفاء الرسالة أولاً إذا كانت معروضة
+      messageDiv.style.display = 'none';
+      
+      // إعادة تعيين الأنيميشن
+      messageDiv.classList.remove('fade-in');
+      void messageDiv.offsetWidth;
+      
+      // عرض الرسالة الجديدة
+      messageDiv.innerHTML = `<p>${randomMessage}</p>`;
+      messageDiv.style.display = 'block';
+      messageDiv.classList.add('fade-in');
+      
+      // عدم إخفاء الرسالة تلقائياً - تبقى معروضة حتى يضغط المستخدم
+      
+      // إنشاء تأثير القلوب
+      createFloatingHearts();
+    });
+    
+    // تأثير انفجار القلوب
+    function createHeartExplosion() {
+      for (let i = 0; i < 15; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('div');
+          heart.innerHTML = '❤️';
+          heart.style.position = 'fixed';
+          heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+          heart.style.left = '50%';
+          heart.style.top = '50%';
+          heart.style.transform = 'translate(-50%, -50%)';
+          heart.style.pointerEvents = 'none';
+          heart.style.zIndex = '9999';
+          heart.style.animation = `heartFloat ${Math.random() * 2 + 2}s ease-out forwards`;
+          document.body.appendChild(heart);
+          
+          setTimeout(() => heart.remove(), 4000);
+        }, i * 100);
+      }
+    }
+    
+    // تأثير القلوب العائمة
+    function createFloatingHearts() {
+      const heart = document.createElement('div');
+      heart.innerHTML = '💖';
+      heart.style.position = 'fixed';
+      heart.style.fontSize = '25px';
+      heart.style.left = (Math.random() * window.innerWidth) + 'px';
+      heart.style.bottom = '0px';
+      heart.style.pointerEvents = 'none';
+      heart.style.zIndex = '9999';
+      heart.style.animation = 'floatUp 4s ease-out forwards';
+      document.body.appendChild(heart);
+      
+      setTimeout(() => heart.remove(), 4000);
+    }
+    
+    // تأثير تغيير ألوان الوردة الفنية
+    function animateFlowerColors() {
+      // تغيير ألوان البتلات الخارجية
+      const outerPetals = flower.querySelectorAll('#outerPetal ellipse');
+      outerPetals.forEach((petal, index) => {
+        setTimeout(() => {
+          petal.style.fill = '#e91e63';
+          petal.style.transition = 'fill 0.8s ease';
+          setTimeout(() => {
+            petal.style.fill = 'url(#petalGrad)';
+          }, 1500);
+        }, index * 100);
+      });
+      
+      // تغيير ألوان البتلات الداخلية
+      const innerPetals = flower.querySelectorAll('#innerPetal ellipse');
+      innerPetals.forEach((petal, index) => {
+        setTimeout(() => {
+          petal.style.fill = '#ff69b4';
+          petal.style.transition = 'fill 0.8s ease';
+          setTimeout(() => {
+            petal.style.fill = '#ff9acb';
+          }, 1500);
+        }, index * 150);
+      });
+      
+      // تأثير التوهج على المركز
+      const center = flower.querySelector('[r="45"]');
+      if (center) {
+        center.style.filter = 'url(#softGlow) brightness(1.3)';
+        setTimeout(() => {
+          center.style.filter = 'url(#softGlow)';
+        }, 2000);
+      }
+    }
+    
+    // إعادة تعيين ألوان الوردة الفنية
+    function resetFlowerColors() {
+      // إعادة تعيين البتلات الخارجية
+      const outerPetals = flower.querySelectorAll('#outerPetal ellipse');
+      outerPetals.forEach(petal => {
+        petal.style.fill = 'url(#petalGrad)';
+      });
+      
+      // إعادة تعيين البتلات الداخلية
+      const innerPetals = flower.querySelectorAll('#innerPetal ellipse');
+      innerPetals.forEach(petal => {
+        petal.style.fill = '#ff9acb';
+      });
+      
+      // إعادة تعيين توهج المركز
+      const center = flower.querySelector('[r="45"]');
+      if (center) {
+        center.style.filter = 'url(#softGlow)';
+      }
+    }
+    
+    // إضافة أنيميشن القلوب
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes heartFloat {
+        0% {
+          transform: translate(-50%, -50%) scale(0);
+          opacity: 1;
+        }
+        50% {
+          transform: translate(calc(-50% + ${Math.random() * 200 - 100}px), calc(-50% + ${Math.random() * 200 - 100}px)) scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: translate(calc(-50% + ${Math.random() * 400 - 200}px), calc(-50% + ${Math.random() * 400 - 200}px)) scale(0);
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+    
+    // تهيئة الجزيئات عند التحميل
+    createParticles();
+    
+    // إضافة وظيفة إغلاق الرسالة عند النقر خارجها
+    document.addEventListener('click', function(event) {
+      const isClickInsideCard = event.target.closest('.card');
+      const isMessageVisible = messageDiv.style.display === 'block';
+      
+      if (!isClickInsideCard && isMessageVisible) {
+        messageDiv.style.display = 'none';
+      }
+    });
+    
+    // تأثير التحميل الأنيق
+    window.addEventListener('load', function() {
+      document.body.style.opacity = '0';
+      document.body.style.transition = 'opacity 1.5s ease';
+      setTimeout(() => {
+        document.body.style.opacity = '1';
+      }, 100);
+    });
+  </script>
+</body>
+</html>
